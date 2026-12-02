@@ -131,6 +131,50 @@
 }
 
 
+/* IMAGE LIGHTBOX */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 4px solid #00ffff;
+    box-shadow: 0 0 25px #00ffff66;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.lightbox-close:hover {
+    color: #ff55bb;
+}
+
+.photo-grid img {
+    cursor: zoom-in;
+}
+
+
     </style>
 </head>
 
@@ -252,5 +296,50 @@
 
 </div>
 
+
+<!-- IMAGE LIGHTBOX -->
+
+<div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <img id="lightboxImage" src="" alt="Enlarged gallery image">
+</div>
+
+<script>
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const closeButton = document.getElementById("lightboxClose");
+
+const galleryImages = document.querySelectorAll(".photo-grid img");
+
+// Open enlarged image
+galleryImages.forEach(image => {
+    image.addEventListener("click", () => {
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add("active");
+    });
+});
+
+// Close using X
+closeButton.addEventListener("click", () => {
+    lightbox.classList.remove("active");
+});
+
+// Close by clicking outside image
+lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) {
+        lightbox.classList.remove("active");
+    }
+});
+
+// Close using Escape key
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        lightbox.classList.remove("active");
+    }
+});
+</script>
+
+    
 </body>
 </html>
